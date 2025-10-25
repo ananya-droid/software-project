@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Justice Connection - Consumer Awareness</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        /* Chatbot Styles */
+        #chatbot-container {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 380px;
+            height: 550px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.2);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            z-index: 1000;
+            font-family: 'Raleway', sans-serif;
+        }
+        
+        #chatbot-header {
+            background: #2c3e50;
+            color: white;
+            padding: 15px;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        #chatbot-close {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+            padding: 0;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        #chatbot-launch {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            background: #2c3e50;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            z-index: 999;
+            transition: all 0.3s ease;
+        }
+        
+        #chatbot-launch:hover {
+            transform: scale(1.1);
+            background: #34495e;
+        }
+        
+        .disclaimer {
+            font-size: 10px;
+            color: #777;
+            padding: 10px 15px;
+            text-align: center;
+            background: #f8f9fa;
+            border-top: 1px solid #e9ecef;
+        }
+        
+        #chatbot-iframe {
+            flex: 1;
+            border: none;
+            background: white;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav>
+        <div class="container">
+            <img src="images/logo.png" alt="Justice Logo" class="logo" width="19px" height="50px">
+            
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="know-rights.html">Know Your Rights</a></li>
+                <li><a href="file-complaint.html">File Complaint</a></li>
+                <li><a href="resources.html">Resources</a></li>
+                <li><a href="contact-us.html">Contact Us</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Video Background -->
+    <div class="video-background">
+        <video autoplay muted loop id="bg-video">
+            <source src="video.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+    </div>
+
+    <!-- Hero Section (Content Overlay) -->
+    <header id="home">
+        <div class="hero">
+            <div class="hero-text">
+                <h1>Justice for All</h1>
+                <p>Empowering consumers through knowledge and action. Protect your rights, fight fraud, and stand for justice.</p>
+                <button class="btn">Learn More</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- AI Chatbot Icon -->
+    <div id="chatbot-launch">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+        </svg>
+    </div>
+
+    <!-- AI Chatbot Container -->
+    <div id="chatbot-container" style="display: none;">
+        <div id="chatbot-header">
+            <span>⚖️ Legal AI Assistant</span>
+            <button id="chatbot-close">×</button>
+        </div>
+        <!-- AI-Powered Chatbot -->
+        <iframe 
+            id="chatbot-iframe"
+            src="https://legal-advisor-ai-kmmtuczo7ltm2rihj5actd.streamlit.app/?embed=true" 
+            width="100%" 
+            height="480"
+            frameborder="0"
+        ></iframe>
+        <div class="disclaimer">
+            AI Legal Assistant - Provides general information only. Consult a lawyer for legal advice.
+        </div>
+    </div>
+
+    <script>
+        // Chatbot Toggle Functionality
+        const chatbotLaunch = document.getElementById('chatbot-launch');
+        const chatbotContainer = document.getElementById('chatbot-container');
+        const chatbotClose = document.getElementById('chatbot-close');
+
+        chatbotLaunch.addEventListener('click', () => {
+            chatbotContainer.style.display = 'flex';
+            chatbotLaunch.style.display = 'none';
+        });
+
+        chatbotClose.addEventListener('click', () => {
+            chatbotContainer.style.display = 'none';
+            chatbotLaunch.style.display = 'flex';
+        });
+
+        // Close chatbot when clicking outside (optional)
+        document.addEventListener('click', (event) => {
+            if (!chatbotContainer.contains(event.target) && 
+                !chatbotLaunch.contains(event.target) && 
+                chatbotContainer.style.display === 'flex') {
+                chatbotContainer.style.display = 'none';
+                chatbotLaunch.style.display = 'flex';
+            }
+        });
+    </script>
+</body>
+</html>
